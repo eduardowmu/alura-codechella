@@ -12,15 +12,15 @@ import java.awt.*;
 @RestController
 @RequestMapping("/eventos")
 public class EventoController {
-    private final EventoRepository eventoRepository;
+    private final EventoService eventoService;
 
     @Autowired
-    public EventoController(EventoRepository eventoRepository) {
-        this.eventoRepository = eventoRepository;
+    public EventoController(EventoService eventoService) {
+        this.eventoService = eventoService;
     }
 
     @GetMapping(produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<Evento> getAll() {
-        return this.eventoRepository.findAll();
+    public Flux<EventoDto> getAll() {
+        return this.eventoService.getAll();
     }
 }
