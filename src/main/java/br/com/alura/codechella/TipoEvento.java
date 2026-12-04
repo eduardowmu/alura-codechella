@@ -5,5 +5,6 @@ public enum TipoEvento {
     CONCERTO,
     TEATRO,
     PALESTRA,
-    WORKSHOP
+    WORKSHOP,
+    FESTIVAL
 }

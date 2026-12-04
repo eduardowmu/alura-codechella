@@ -1,6 +1,7 @@
 package br.com.alura.codechella;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.LocalDate;
@@ -9,7 +10,8 @@ import java.time.LocalDate;
 public class Evento {
     @Id
     private Long id;
-    private TipoEvento tipo;
+    @Column("tipo")
+    private TipoEvento tipoEvento;
     private String nome;
     private LocalDate data;
     private String descricao;
@@ -23,11 +25,11 @@ public class Evento {
     }
 
     public TipoEvento getTipo() {
-        return tipo;
+        return tipoEvento;
     }
 
-    public void setTipo(TipoEvento tipo) {
-        this.tipo = tipo;
+    public void setTipo(TipoEvento tipoEvento) {
+        this.tipoEvento = tipoEvento;
     }
 
     public String getNome() {
