@@ -3,6 +3,7 @@ package br.com.alura.codechella;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -37,6 +38,22 @@ public class EventoService {
 
     public Mono<Void> delete(Long id) {
         return this.eventoRepository.findById(id)
+                .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND)))
                 .flatMap(this.eventoRepository::delete);
+    }
+
+    @Transactional
+    public Mono<EventoDto> update(EventoDto eventoDto, Long id) {
+        this.eventoRepository.findById(id)
+                .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND)));
+        Evento evento = eventoDto.toEntity();
+        evento.setId(id);
+        return this.eventoRepository.save(evento).map(EventoDto::toDto);
+    }
+
+    public Flux<EventoDto> getByType(String tipoEvento) {
+        return this.eventoRepository.findByTipoEvento(TipoEvento.valueOf(tipoEvento.toUpperCase()))
+                .switchIfEmpty(Flux.error(new ResponseStatusException(HttpStatus.NOT_FOUND)))
+                .map(EventoDto::toDto);
     }
 }
