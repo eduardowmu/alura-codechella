@@ -56,4 +56,9 @@ public class EventoService {
                 .switchIfEmpty(Flux.error(new ResponseStatusException(HttpStatus.NOT_FOUND)))
                 .map(EventoDto::toDto);
     }
+
+    public Mono<String> getTranslation(Long id, String lang) {
+        return this.eventoRepository.findById(id)
+                .flatMap(e -> TranslateService.getTranslation(e.getDescricao(), lang));
+    }
 }

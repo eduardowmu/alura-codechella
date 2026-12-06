@@ -33,6 +33,12 @@ public class EventoController {
                 .delayElements(Duration.ofSeconds(4));
     }
 
+    @GetMapping("/{id}/translate/{lang}")
+    public Mono<String> getTranslation(@PathVariable Long id,
+                                       @PathVariable String lang) {
+        return this.eventoService.getTranslation(id, lang);
+    }
+
     @GetMapping("/{id}")
     public Mono<EventoDto> getById(@PathVariable Long id) {
         return this.eventoService.getById(id);
