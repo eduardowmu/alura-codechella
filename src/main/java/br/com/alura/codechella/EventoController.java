@@ -1,6 +1,7 @@
 package br.com.alura.codechella;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
@@ -45,6 +46,7 @@ public class EventoController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public Mono<EventoDto> create(@RequestBody EventoDto eventoDto) {
         return this.eventoService.save(eventoDto)
                 //ao cadastrar, já seja enviado a todos os clientes
